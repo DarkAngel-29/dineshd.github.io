@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slime Tail Reveal</title>
+
+<style>
+
+  .img-box {
+    position: relative;
+    width: 420px;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 0 35px rgba(0,255,156,0.25);
+  }
+
+  .img-box img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="img-box">
+  <img src="../src/hero.png">
+  <canvas id="canvas"></canvas>
+</div>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const box = document.querySelector(".img-box");
+
+canvas.width = box.clientWidth;
+canvas.height = box.clientHeight;
+
+const maskedImg = new Image();
+maskedImg.src = "../src/hero2.png";
+
+let trails = [];
+let last = null;
+
+box.addEventListener("mousemove", (e) => {
+  const rect = box.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  if (last) {
+    trails.push({
+      x1: last.x,
+      y1: last.y,
+      x2: x,
+      y2: y,
+      life: 1,
+      width: 60
+    });
+  }
+
+  last = { x, y };
+});
+
+box.addEventListener("mouseleave", () => {
+  last = null;
+});
+
+function drawTrail(t) {
+  ctx.beginPath();
+  ctx.lineCap = "round";
+
+  // gradient tail thickness
+  ctx.lineWidth = t.width * t.life*1.5;
+
+  ctx.moveTo(t.x1, t.y1);
+  ctx.lineTo(t.x2, t.y2);
+
+  ctx.strokeStyle = `rgba(0,0,0,${t.life})`;
+  ctx.stroke();
+
+  // head (circle blob)
+  ctx.beginPath();
+  ctx.arc(t.x2, t.y2, t.width * 0.4 * t.life, 0, Math.PI * 2);
+  ctx.fillStyle = `rgba(0,0,0,${t.life})`;
+  ctx.fill();
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // draw masked image
+  ctx.globalCompositeOperation = "source-over";
+  ctx.drawImage(maskedImg, 0, 0, canvas.width, canvas.height);
+
+  // erase trails (reveal effect)
+  ctx.globalCompositeOperation = "destination-out";
+
+  trails.forEach((t, i) => {
+    drawTrail(t);
+
+    t.life -= 0.009;
+
+    if (t.life <= 0) trails.splice(i, 1);
+  });
+
+  requestAnimationFrame(animate);
+}
+
+maskedImg.onload = animate;
+</script>
+
+</body>
+</html>

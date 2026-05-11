@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>DINESH — Digital Craftsman & Innovator</title>
+  <meta name="description"
+    content="Portfolio of Dinesh — a digital craftsman & innovator building elegant, user-centric digital experiences with modern web technologies." />
+  <meta name="theme-color" content="#040b14" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js" defer></script>
+
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+  <canvas id="matrix-rain" aria-hidden="true"></canvas>
+
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <div class="ambient-glow ambient-glow--red" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--green" aria-hidden="true"></div>
+
+  <nav class="nav" id="main-nav">
+    <a href="#" class="nav__logo">Dinesh</a>
+    <ul class="nav__links">
+      <li><a href="#hero" class="nav__link active">Home</a></li>
+      <li><a href="#about" class="nav__link">About</a></li>
+      <li><a href="#skills" class="nav__link">Skills</a></li>
+      <li><a href="#projects" class="nav__link">Projects</a></li>
+      <li><a href="#social" class="nav__link">Social</a></li>
+      <li><a href="#resume" class="nav__link">Resume</a></li>
+      <li><a href="#contact" class="nav__link">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="hero__terminal-tag" id="terminal-tag">// System : ONLINE..</div>
+    <div class="hero__main-content">
+      <div class="hero__text-content">
+        <h1 class="hero__greeting">Hey, I'm Dinesh</h1>
+
+        <p class="hero__subtitle">
+          AI-ML Enthusiast <span class="sep">|</span>
+          Full-Stack Developer <span class="sep">|</span>
+          Blogger Part time <span class="sep">|</span>
+          Game developer
+        </p>
+
+        <p class="hero__description">
+          I transform complex challenges into elegant, user-centric digital experiences. With a
+          deep passion for innovative projects and the power of AI in development, I build
+          solutions that are not only functional but also future-ready. Currently a student,
+          always a learner, pushing the boundaries of what's possible.
+        </p>
+
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary">
+            Explore My Work <span class="btn__icon">📂</span>
+          </a>
+          <a href="#contact" class="btn btn--outline">
+            Get in Touch <span class="btn__icon">⌨</span>
+          </a>
+        </div>
+      </div>
+      <div class="img-box">
+        <img src="src/hero.png">
+        <canvas id="canvas"></canvas>
+      </div>
+
+    </div>
+    <br>
+    <div class="hero__image-wrap">
+      <img src="src/hero.png" alt="Dinesh — Developer Portrait" />
+    </div>
+
+    <div class="hero__scroll-cue" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="arrow"></div>
+    </div>
+  </section>
+  
+  <section class="about-section" id="about">
+    <h2 class="cards-section__title">My <span>Journey</span></h2>
+    <p class="cards-section__subtitle">// Milestones & Experience</p>
+
+    <div class="timeline">
+      <div class="timeline__line"></div>
+
+      <div class="timeline__item timeline__item--left">
+        <div class="timeline__dot">
+          <span class="timeline__icon">🚀</span>
+        </div>
+        <div class="timeline__card">
+          <div class="timeline__year">2024 - Present</div>
+          <h3 class="timeline__title">VIT University</h3>
+          <p class="timeline__desc">
+            Currently pursuing my Bachelor's degree in Computer Science, with a specification on AI ML. Engaged in research and projects related to AI technology but not constrained by it.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline__item timeline__item--right">
+        <div class="timeline__dot">
+          <span class="timeline__icon">💻</span>
+        </div>
+        <div class="timeline__card">
+          <div class="timeline__year">2023 - 2024</div>
+          <h3 class="timeline__title">AVRS</h3>
+          <p class="timeline__desc">
+            Gained my Senior Secondary School Certificate with a focus on Computer Science, Mathematics, Physics and Chemistry. Developed a strong foundation in programming and problem-solving skills.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline__item timeline__item--left">
+        <div class="timeline__dot">
+          <span class="timeline__icon">📚</span>
+        </div>
+        <div class="timeline__card">
+          <div class="timeline__year">2021 - 2022</div>
+          <h3 class="timeline__title">AVRS</h3>
+          <p class="timeline__desc">
+            Graduated with a Secondary School Certificate excelling in Mathematics and Science. 
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="skills-section" id="skills">
+    <h2 class="cards-section__title">My <span>Tech Stack</span></h2>
+    <p class="cards-section__subtitle">// Tools & Technologies I use</p>
+
+    <div class="skills-scatter-area" id="skills-scatter">
+      <div class="skill-bubble" data-progress="95">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon" style="color: #e34f26;">5️⃣</span>
+          <span class="skill-title">HTML5</span>
+          <span class="skill-percent">95%</span>
+        </div>
+      </div>
+
+      <div class="skill-bubble" data-progress="90">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon" style="color: #264de4;">3️⃣</span>
+          <span class="skill-title">CSS3</span>
+          <span class="skill-percent">90%</span>
+        </div>
+      </div>
+
+      <div class="skill-bubble" data-progress="85">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon" style="color: #f7df1e;">JS</span>
+          <span class="skill-title">JavaScript</span>
+          <span class="skill-percent">85%</span>
+        </div>
+      </div>
+
+      <div class="skill-bubble" data-progress="50">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon" style="color: #3178c6; font-weight: bold;"><img src = "src/blender.png" alt="BlenderLogo" width="24" height="24"></span>
+          <span class="skill-title">Blender</span>
+          <span class="skill-percent">50%</span>
+        </div>
+      </div>
+
+      <div class="skill-bubble" data-progress="80">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon" style="color: #777bb4; font-style: italic;"><img src="src/mongodb.svg" alt="MongoDB"></span>
+          <span class="skill-title">MongoDB</span>
+          <span class="skill-percent">80%</span>
+        </div>
+      </div>
+
+      <div class="skill-bubble" data-progress="75">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon" style="color: #61dafb;">⚛️</span>
+          <span class="skill-title">React</span>
+          <span class="skill-percent">75%</span>
+        </div>
+      </div>
+
+      <div class="skill-bubble" data-progress="75">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon" style="color: #fff;"><img src="src/mysql.svg" alt="MySQL"></span>
+          <span class="skill-title">MySQL</span>
+          <span class="skill-percent">75%</span>
+        </div>
+      </div>
+
+      <div class="skill-bubble" data-progress="95">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon"><img src="src/python.svg" alt="Python" width="400" height="400"></span>
+          <span class="skill-title">Python</span>
+          <span class="skill-percent">95%</span>
+        </div>
+      </div>
+
+      <div class="skill-bubble" data-progress="90">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon"><img src="src/c.png" alt="C"></span>
+          <span class="skill-title">C</span>
+          <span class="skill-percent">90%</span>
+        </div>
+      </div>
+
+      <div class="skill-bubble" data-progress="90">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon" style="color: #21759b;"><img src="src/c++.png" alt="C++"></span>
+          <span class="skill-title">C++</span>
+          <span class="skill-percent">90%</span>
+        </div>
+      </div>
+
+      <div class="skill-bubble" data-progress="85">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon"><img src="src/java.png" alt="Java"></span>
+          <span class="skill-title">Java</span>
+          <span class="skill-percent">85%</span>
+        </div>
+      </div>
+
+      <div class="skill-bubble" data-progress="70">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon"><img src="src/numpy.svg" alt="Numpy"></span>
+          <span class="skill-title">Numpy</span>
+          <span class="skill-percent">70%</span>
+        </div>
+      </div>
+    </div>
+
+      <div class="skill-bubble" data-progress="70">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon"><img src="src/pandas.svg" alt="Pandas"></span>
+          <span class="skill-title">Pandas</span>
+          <span class="skill-percent">70%</span>
+        </div>
+      </div>
+    </div>
+
+      <div class="skill-bubble" data-progress="60">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon"><img src="src/canva.webp" alt="CANVA"></span>
+          <span class="skill-title">CANVA</span>
+          <span class="skill-percent">60%</span>
+        </div>
+      </div>
+    </div>
+
+      <div class="skill-bubble" data-progress="80">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24pt" height="24pt" viewBox="0 0 78 78"><path fill="#f03c2e" transform="translate(10 10) rotate(-45 29 29)" d="M5,58c-2.76142,0 -5,-2.23858 -5,-5v-48c0,-2.76142 2.23858,-5 5,-5h33v12.54404c-2.06553,0.94801 -3.5,3.03446 -3.5,5.45596c0,0.73514 0.13221,1.43941 0.37415,2.09031l-15.28384,15.28384c-0.6509,-0.24194 -1.35517,-0.37415 -2.09031,-0.37415c-3.31371,0 -6,2.68629 -6,6c0,3.31371 2.68629,6 6,6c3.31371,0 6,-2.68629 6,-6c0,-0.73514 -0.13221,-1.43941 -0.37415,-2.09031l14.87415,-14.87415l0,11.50851c-2.06553,0.94801 -3.5,3.03446 -3.5,5.45596c0,3.31371 2.68629,6 6,6c3.31371,0 6,-2.68629 6,-6c0,-2.42149 -1.43447,-4.50795 -3.5,-5.45596l0,-12.08808c2.06553,-0.94801 3.5,-3.03446 3.5,-5.45596c0,-2.42149 -1.43447,-4.50795 -3.5,-5.45596l0,-12.54404h10c2.76142,0 5,2.23858 5,5v48c0,2.76142 -2.23858,5 -5,5z"/></svg></span>
+          <span class="skill-title">GIT</span>
+          <span class="skill-percent">80%</span>
+        </div>
+      </div>
+    </div>
+
+      <div class="skill-bubble" data-progress="70">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon"><img src="src/arduino.svg" alt="Arduino"></span>
+          <span class="skill-title">Arduino</span>
+          <span class="skill-percent">70%</span>
+        </div>
+      </div>
+    </div>
+
+      <div class="skill-bubble" data-progress="40">
+        <svg class="circular-progress" viewBox="0 0 100 100">
+          <circle class="progress-bg" cx="50" cy="50" r="46"></circle>
+          <circle class="progress-bar" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="skill-bubble__content">
+          <span class="skill-icon"><img src="src/itchio.svg" alt="ITCH.IO"></span>
+          <span class="skill-title">ITCH.IO</span>
+          <span class="skill-percent">40%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cards-section" id="projects">
+    <h2 class="cards-section__title">What I <span>Build</span></h2>
+    <p class="cards-section__subtitle">// A showcase of projects, and passions</p>
+
+    <div class="cards-grid">
+      <article class="card" id="card-devops">
+        <div class="card__icon">🧠</div>
+        <h3 class="card__title">Fischel AI</h3>
+        <p class="card__desc">
+          Fischel is built for Rural students to train them well for competetive exams like JEE,NEET,etc.
+        </p>
+        <span class="card__tag">AI in Education</span>
+        <a target="_blank" href="https://github.com/DarkAngel-29/Fischel-AI" class="card__proj">View Project</a>
+      </article>
+
+      <article class="card" id="card-devops">
+        <div class="card__icon">🧑‍🎓</div>
+        <h3 class="card__title">DFA Generator</h3>
+        <p class="card__desc">
+          Helps student for better understanding in TOC concepts by generating state diagrams.
+        </p>
+        <span class="card__tag">Theory of computation</span>
+        <a target="_blank" href="https://github.com/DarkAngel-29/DFA-Generator-TOC-" class="card__proj">View Project</a>
+        <a target="_blank" href="https://dfa-generator.vercel.app" class="card__proj">Live Demo</a>
+      </article>
+
+      <article class="card" id="card-devops">
+        <div class="card__icon">🧑‍⚕️</div>
+        <h3 class="card__title">Health Ledger</h3>
+        <p class="card__desc">
+          Intelligent Healthcare Revenue Cycle Management (RCM) Application used to Automate claim follow-ups with AI-prioritised emails, <strong>phone calls</strong>, and real-time speech processing.
+        </p>
+        <span class="card__tag">AI in Healthcare</span>
+        <a target="_blank" href="https://github.com/DarkAngel-29/Health-Ledger" class="card__proj">View Project</a>
+      </article>
+
+      <article class="card" id="card-devops">
+        <div class="card__icon">🔊</div>
+        <h3 class="card__title">Emotion Recognition from Speech</h3>
+        <p class="card__desc">
+          A machine learning project that classifies emotions from speech using audio features and models like SVM, Random Forest, and LSTM.
+        </p>
+        <span class="card__tag">AI &amp; ML</span>
+        <a target="_blank" href="https://github.com/DarkAngel-29/Emotion-Recognition-from-Speech" class="card__proj">View Project</a>
+      </article>
+
+      <article class="card" id="card-devops">
+        <div class="card__icon">🍽️</div>
+        <h3 class="card__title">Restaurant Table Reservation System</h3>
+        <p class="card__desc">
+          This project explains my deep understanding on database management system by implementing a table reservation system.
+        </p>
+        <span class="card__tag">Database Management</span>
+        <a target="_blank" href="https://github.com/DarkAngel-29/RESTAURANT-TABLE-RESERVATION-SYSTEM" class="card__proj">View Project</a>
+
+      </article>
+
+      <article class="card" id="card-ai">
+        <div class="card__icon">✏️</div>
+        <h3 class="card__title">Handwriting Recognition</h3>
+        <p class="card__desc">
+          Intelligent features powered by TensorFlow, PyTorch, and
+          custom LLM integrations for smarter applications.
+        </p>
+        <span class="card__tag">AI &amp; ML</span>
+        <a target="_blank" href="https://github.com/DarkAngel-29/Handwriting-Recognition" class="card__proj">View Project</a>
+      </article>
+
+      
+
+    </div>
+  </section>
+
+  <section class="social-section" id="social">
+    <div class="social-container">
+      
+      <div class="social-orbital-wrapper">
+        <h2 class="social-orbital-center">Connect<br><span>with me</span></h2>
+        <div class="social-orbit">
+          <a target="_blank" href="https://www.instagram.com/dinesh_d29/" class="orbit-item" style="--i: 0"><img src="src/instagram.png" alt="Instagram"></a>
+          <a target="_blank" href="mailto:dineshchitra29@gmail.com" class="orbit-item" style="--i: 1"><img src="src/gmail.png" alt="Gmail"></a>
+          <a target="_blank" href="https://wa.me/9566089685" class="orbit-item" style="--i: 2"><img src="src/whatsapp.png" alt="WhatsApp"></a>
+          <a target="_blank" href="https://www.linkedin.com/in/dinesh-d-72b965320/" class="orbit-item" style="--i: 3"><img src="src/linkedin.png" alt="LinkedIn"></a>
+          <a target="_blank" href="https://github.com/DarkAngel-29" class="orbit-item" style="--i: 4"><img src="src/github.png" alt="GitHub"></a>
+        </div>
+      </div>
+
+      <div class="social-marquee-wrapper">
+        <h2 class="social-marquee-heading">Other <span>Platforms</span></h2>
+        <div class="social-marquee">
+          <div class="marquee-track">
+            <a target="_blank" href="https://crimepoints.blogspot.com/" class="marquee-item"><img src="src/blogger.png" alt="Blogger"></a>
+            <a target="_blank" href="https://www.hackerrank.com/profile/Hacker_Dinesh_D" class="marquee-item"><img src="src/hackerrank.png" alt="HackerRank"></a>
+            <a target="_blank" href="https://www.freecodecamp.org/DarkAngel29" class="marquee-item"><img src="src/freecodecamp.Default" alt="freeCodeCamp"></a>
+            <a target="_blank" href="https://leetcode.com/u/DarkAngel-29/" class="marquee-item"><img src="src/leetcode.png" alt="Leetcode"></a>
+            <a target="_blank" href="https://www.kaggle.com/ddinesh29" class="marquee-item"><img src="src/kaggle.svg" alt="Kaggle"></a>
+            <a target="_blank" href="https://scratch.mit.edu/users/Hacker_DD/" class="marquee-item"><img src="src/scratch.png" alt="Scratch"></a>
+            <a target="_blank" href="https://www.youtube.com/@blankpage4894" class="marquee-item"><img src="src/youtube.png" alt="YouTube"></a>
+            <a target="_blank" href="https://itch.io/profile/darkangel-29" class="marquee-item"><img src="src/godot.svg" alt="Godot"></a>
+
+            <a target="_blank" href="https://crimepoints.blogspot.com/" class="marquee-item"><img src="src/blogger.png" alt="Blogger"></a>
+            <a target="_blank" href="https://www.hackerrank.com/profile/Hacker_Dinesh_D" class="marquee-item"><img src="src/hackerrank.png" alt="HackerRank"></a>
+            <a target="_blank" href="https://www.freecodecamp.org/DarkAngel29" class="marquee-item"><img src="src/freecodecamp.Default" alt="freeCodeCamp"></a>
+            <a target="_blank" href="https://leetcode.com/u/DarkAngel-29/" class="marquee-item"><img src="src/leetcode.png" alt="Leetcode"></a>
+            <a target="_blank" href="https://www.kaggle.com/ddinesh29" class="marquee-item"><img src="src/kaggle.svg" alt="Kaggle"></a>
+            <a target="_blank" href="https://scratch.mit.edu/users/Hacker_DD/" class="marquee-item"><img src="src/scratch.png" alt="Scratch"></a>
+            <a target="_blank" href="https://www.youtube.com/@blankpage4894" class="marquee-item"><img src="src/youtube.png" alt="YouTube"></a>
+            <a target="_blank" href="https://itch.io/profile/darkangel-29" class="marquee-item"><img src="src/godot.svg" alt="Godot"></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="resume-section" id="resume">
+    <h2 class="cards-section__title">My <span>Resume</span></h2>
+    <p class="cards-section__subtitle">// Professional Experience & Qualifications</p>
+    
+    <div class="resume-container">
+      <div class="resume-iframe-wrapper">
+        <iframe src="src/resume.pdf" class="resume-iframe" title="Dinesh Resume"></iframe>
+      </div>
+      <div class="resume-actions">
+        <a href="src/resume.pdf" download="Dinesh_Resume.pdf" class="btn btn--primary btn--download" id="download-btn">
+          <span class="btn__text">Download Resume</span>
+          <span class="btn__icon">📥</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <h2 class="cards-section__title">Initiate <span>Transmission</span></h2>
+    <p class="cards-section__subtitle">// Establish secure connection</p>
+
+    <div class="terminal-form-wrapper">
+      <form class="terminal-form" action="mailto:dineshchitra29@gmail.com" method="post" enctype="text/plain" id="contact-form">
+        
+        <div class="form-group">
+          <label for="name" class="terminal-label">// FROM (Name):</label>
+          <input type="text" id="name" name="name" class="terminal-input" placeholder="Your Identifier" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="terminal-label">// RETURN_PATH (Email):</label>
+          <input type="email" id="email" name="email" class="terminal-input" placeholder="your.signal@domain.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="subject" class="terminal-label">// SUBJECT_LINE:</label>
+          <input type="text" id="subject" name="subject" class="terminal-input" placeholder="Transmission Subject" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message" class="terminal-label">// MESSAGE_PAYLOAD:</label>
+          <textarea id="message" name="message" class="terminal-input terminal-textarea" placeholder="Your encrypted message..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn--terminal" id="submit-btn">
+          <span class="btn__text">TRANSMIT MESSAGE</span>
+          <span class="btn__icon">🚀</span>
+        </button>
+
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p> Designed &amp; built by <span>Dinesh</span> · &copy; 2026 </p>
+  </footer>
+
+</body>
+
+</html>
